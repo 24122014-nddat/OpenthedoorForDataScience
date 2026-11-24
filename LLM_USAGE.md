@@ -2,20 +2,20 @@
 ## MÔN: LẬP TRÌNH CHO KHOA HỌC DỮ LIỆU (CSC17104) - HCMUS
 **Đồ án:** Phân tích Dữ liệu Đấu Xếp hạng LMHT Mùa 15 (EUN)
 
-Theo quy chế học thuật của môn học (Mục 6 - Academic integrity and use of LLMs):
-- Công cụ LLM (ChatGPT, Claude, Gemini, Copilot...) được sử dụng như một **Gia sư (Tutor)** để giải thích khái niệm, sửa lỗi thư viện hoặc tối ưu cú pháp.
-- Tuyệt đối không dùng LLM để viết thay phần nhận xét cá nhân, phân tích kết quả hoặc bài học kinh nghiệm.
-- Mọi tương tác quan trọng với LLM phải được ghi nhận minh bạch vào bảng dưới đây.
+Theo quy chế học thuật của môn học (Mục 6 – *Academic integrity and use of LLMs*):
+- Công cụ LLM được sử dụng đóng vai trò **Gia sư (Tutor)**: giải thích khái niệm thống kê, gợi ý cấu trúc module hóa code, hỗ trợ tra cứu cú pháp thư viện (`pandas`, `statsmodels`, `matplotlib`, `scikit-learn`) và gỡ lỗi kỹ thuật.
+- Nhóm tự kiểm tra, thực thi toàn bộ mã nguồn trên dữ liệu thực tế, tự đối chiếu số liệu và chịu trách nhiệm giải thích từng dòng code/phương pháp trong buổi vấn đáp cá nhân.
 
 ---
 
 ### BẢNG THEO DÕI SỬ DỤNG LLM CỦA NHÓM
 
-| STT | Thời gian | Thành viên | Công cụ sử dụng | Mục đích / Câu hỏi chính (Prompt tóm tắt) | Kết quả trả về & Cách nhóm áp dụng / chỉnh sửa |
-| :---: | :---: | :---: | :---: | :--- | :--- |
-| 1 | 02/11/2026 | Cả nhóm | Antigravity (Gemini 3.8 Flash) | Lên kế hoạch phân chia công việc 4 tuần và ma trận phân công 69 cột dữ liệu Tuần 1. | Nhận khung kế hoạch, rà soát lại theo đề cương môn học và lưu vào file `KE_HOACH_PHAN_CONG_DO_AN.md`. |
-| 2 | 09/11/2026 | Thành viên 1 | Antigravity (Gemini 3.8 Flash) | Hỗ trợ cấu hình `.gitignore`, tạo môi trường `environment.yml` và dựng cấu trúc chuẩn Notebook `01_collection_exploration.ipynb` cho Mục 3.1 & 3.2. | Nhóm kiểm tra cú pháp, chạy thử nghiệm kernel cục bộ, xác minh số liệu thực tế (68,300 dòng, 69 cột) và kiểm tra lỗi trước khi lưu vào repository. |
+| STT | Thời gian | Thành viên | Công cụ sử dụng | Mục đích / Câu hỏi hỗ trợ (Prompt tóm tắt) | Cách tiếp nhận, kiểm chứng & chỉnh sửa của thành viên |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| 1 | 02/11/2026 | Cả nhóm | Antigravity (Gemini) | Tham vấn cấu trúc phân chia công việc theo 5 giai đoạn trong đề cương môn học và cách phân nhóm 69 cột dữ liệu cho Tuần 1. | Nhóm đối chiếu đề cương, phân công rõ người phụ trách cột số (`01_numeric_exploration.ipynb`) và cột phân loại/mục tiêu (`01_non_numeric_exploration.ipynb`). |
+| 2 | 09/11/2026 | Đạt (TV1) | Antigravity (Gemini) | Hỏi cách cấu hình `.gitignore` chặn file CSV dung lượng lớn, chuẩn hóa `environment.yml` và khung Notebook `01_collection_exploration.ipynb`. | Đã kiểm chứng `git status` không theo dõi file 31 MB, tự chỉnh sửa lại số liệu chính xác (`59` trận `<15p`, `99.19%` `mastery_lastPlayTime` sau trận) sau khi ghép EDA của Tài và Phát. |
+| 3 | 22/11/2026 | Đạt (TV1) | Antigravity (Gemini) | Tham vấn cách hoàn thiện câu hỏi đạt chuẩn tiêu chí D1–D6 (đặc biệt cách tránh bẫy mẫu nhỏ, bẫy Data Leakage và cách thiết kế bài toán ML sạch dữ liệu). | Nhóm thảo luận chốt 6 câu hỏi chính thức (tách riêng 2 câu/người), thống nhất loại bỏ `mastery_*` và `solo_lp/wins/losses` khỏi câu ML sau khi kiểm chứng phát hiện EDA của Phát. |
+| 4 | 24/11/2026 | Đạt (TV1) | Antigravity (Gemini) | Hỏi cách thiết kế module tái sử dụng trong `src/` (`preprocessing.py`, `visualization.py`), cách dùng `statsmodels.Logit` tính Odds Ratios, Bootstrap CI, Chi-square/Cramér's V và xử lý lỗi `Singular matrix` khi hồi quy riêng nhóm `< 25` phút. | Tự phát hiện nguyên nhân `Singular matrix` do `delta_baron == 0` ở trận `< 25` phút; tách riêng mô hình Neutral Objectives và All Objectives để giải thích hiệu ứng trung gian của Trụ; chạy `nbclient` xác minh toàn bộ kết quả trên `6,771` trận và `6,719` đội thắng chuẩn. |
 
 ---
-*Ghi chú: Mỗi thành viên khi trao đổi với LLM giải quyết lỗi code hoặc tìm hiểu mô hình Machine Learning ở Tuần 2 và Tuần 3 vui lòng bổ sung tiếp các dòng tương ứng vào bảng này.*
-
+*Ghi chú: Tài (Q3, Q4-ML) và Phát (Q5, Q6) sẽ bổ sung tiếp các dòng tương ứng khi hoàn thành phần phân tích và mô hình ML của mình.*
