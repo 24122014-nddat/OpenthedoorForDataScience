@@ -11,6 +11,7 @@ data/processed/*
 
 # Large dataset formats
 *.csv
+!src/data/*.csv
 *.tsv
 *.parquet
 *.feather
@@ -76,4 +77,11 @@ ehthumbs.db
 tmp/
 temp/
 scratch/
+
+# --- Internal Planning & Study Notes (Local Only) ---
+DE_CUONG_DO_AN_VI.md
+DE_XUAT_6_CAU_HOI_VA_KE_HOACH_SPRINT.md
+Questions.md
+questions_selected.md
+GIAI_THICH_CODE_VA_THUAT_TOAN_DAT.md
 
