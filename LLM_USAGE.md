@@ -16,7 +16,7 @@ Theo **Mục 6 – Academic integrity and use of LLMs** của đề cương đ�
 
 ---
 
-## 1. Đạt (Q1, Q2 & Tích hợp repo)
+## 1. Nguyễn Duy Đạt (MSSV: 24122014 — Q1, Q2 & Tích hợp repo)
 
 * **Công cụ:** Antigravity (Gemini).
 * **Thời gian:** 02/11 – 29/11/2026.
@@ -99,7 +99,7 @@ Theo **Mục 6 – Academic integrity and use of LLMs** của đề cương đ�
 
 ---
 
-## 2. Tài (Q3, Q4 – ML)
+## 2. Nguyễn Đức Tài (MSSV: 24122051 — Q3, Q4 – ML)
 
 * **Công cụ:** Claude (Anthropic), qua giao diện chat.
 * **Phạm vi:** `notebooks/01_numeric_exploration.ipynb`, `notebooks/02b_analysis_tai_Q3.ipynb`, `notebooks/03_ml_question.ipynb`.
@@ -184,7 +184,7 @@ Quy tắc Tài tự đặt: AI giải thích và gợi ý, mình quyết định
 
 ---
 
-## 3. Phát (Q5, Q6)
+## 3. Trần Đình Tấn Phát (MSSV: 24122046 — Q5, Q6)
 
 * **Công cụ:** Claude (Anthropic), giao diện claude.ai.
 * **Thời gian:** tuần sprint 22/11 – 29/11/2026.

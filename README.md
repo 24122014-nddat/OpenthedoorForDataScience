@@ -2,6 +2,8 @@
 
 Đồ án cuối kỳ môn **Lập trình cho Khoa học Dữ liệu (CSC17104)** – Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM (`fit@hcmus`).
 
+- **Repository GitHub:** https://github.com/24122014-nddat/OpenthedoorForDataScience
+
 ---
 
 ## 1. Thành viên nhóm & Phân công công việc (Ownership)
@@ -9,15 +11,15 @@
 | STT | Họ và Tên | MSSV | Vai trò & Nhiệm vụ chính | Câu hỏi sở hữu |
 | :---: | :--- | :---: | :--- | :--- |
 | 1 | **Nguyễn Duy Đạt** | `24122014` | **Trưởng nhóm:** Thiết lập repo, kiến trúc `src/preprocessing.py` & `src/visualization.py`, Mục 3.1, tổng hợp `01_collection_exploration.ipynb`, Mục 3.5 & kiểm thử tái lập. | **Q1** (Mục tiêu lớn) & **Q2** (Chân dung & Thiên kiến MVP) |
-| 2 | **Tài** *(cập nhật họ tên)* | `[Cập nhật MSSV]` | EDA nhóm cột số & ngoại lai (`01_numeric_exploration.ipynb`), phân tích kèo đối đầu cùng vị trí & bài toán Machine Learning tiền trận (`03_ml_question.ipynb`). | **Q3** (Kèo đối đầu lane) & **Q4-ML** (Pre-game Win Prediction) |
-| 3 | **Phát** *(cập nhật họ tên)* | `24122046` | EDA nhóm cột phân loại, Rank, Mastery, Tướng & Mục tiêu (`01_non_numeric_exploration.ipynb`), phát hiện bằng chứng `mastery_lastPlayTime` sau trận, `src/phat_utils.py`. | **Q5** (Phân bổ vàng đội) & **Q6** (Cấu trúc AD/AP & Vật phẩm) |
+| 2 | **Nguyễn Đức Tài** | `24122051` | EDA nhóm cột số & ngoại lai (`01_numeric_exploration.ipynb`), phân tích kèo đối đầu cùng vị trí & bài toán Machine Learning tiền trận (`03_ml_question.ipynb`). | **Q3** (Kèo đối đầu lane) & **Q4-ML** (Pre-game Win Prediction) |
+| 3 | **Trần Đình Tấn Phát** | `24122046` | EDA nhóm cột phân loại, Rank, Mastery, Tướng & Mục tiêu (`01_non_numeric_exploration.ipynb`), phát hiện bằng chứng `mastery_lastPlayTime` sau trận, `src/phat_utils.py`. | **Q5** (Phân bổ vàng đội) & **Q6** (Cấu trúc AD/AP & Vật phẩm) |
 
 ---
 
 ## 2. Bộ dữ liệu, Nguồn gốc & Khai báo công việc liên quan
 
 * **Tên bộ dữ liệu:** *League of Legends Ranked Match Data – Season 15 (EUN)* (`68,300` dòng $\times$ `69` cột, `6,830` trận đấu 5v5, `13,660` đội–trận, ghi nhận từ `10/01/2025` đến `20/02/2025` UTC qua các bản cập nhật `15.1`–`15.4`).
-* **Nguồn gốc:** Kaggle Datasets, được thu thập thông qua **Riot Games Developer API** (`Match-V5`, `Summoner-V4`, `League-V4`).
+* **Nguồn gốc:** [Kaggle Datasets – *League of Legends Ranked Match Data – Season 15 (EUN)*](https://www.kaggle.com/datasets/jakubkrasuski/league-of-legends-ranked-match-data-season-15) (tác giả: `jakubkrasuski`), được thu thập thông qua **Riot Games Developer API** (`Match-V5`, `Summoner-V4`, `League-V4`).
 * **Dữ liệu kết hợp bổ sung (D1):** Bộ metadata chính thức từ **Riot Data Dragon** Season 15 (`champion.json` & `item.json`, bản `15.3.1` / `15.4.1`) được lưu cục bộ trong `data/external/` và `src/data/` để tái lập offline.
 * **Giấy phép:** Phục vụ mục đích giáo dục và nghiên cứu phi thương mại theo chính sách *Riot Games Legal Jibber Jabber Policy* và giấy phép cộng đồng Kaggle (CC BY 4.0 / ODbL).
 * **Khai báo công việc đã có sẵn (Related Public Notebooks):**
@@ -72,7 +74,7 @@ FinalProject/
 │   ├── 02c_analysis_phat.ipynb         # Phân tích Q5 & Q6 (Phát)
 │   ├── 03_ml_question.ipynb            # Phân tích Machine Learning Q4 (Tài)
 │   └── 04_summary_reflection.ipynb     # Tổng kết Mục 3.5 & Phản tư cá nhân
-└── slides.pdf                          # (Nhóm bổ sung sau khi hoàn tất slide 15 phút)
+└── slides.pdf                          # Slide thuyết trình 15 phút (27 trang)
 ```
 
 ### Các bước thiết lập và chạy lại dự án từ đầu
@@ -81,7 +83,7 @@ FinalProject/
    conda env create -f environment.yml
    conda activate lol_ds_project
    ```
-2. **Chuẩn bị dữ liệu thô:** Tải file `League of Legends Ranked Match Data  Season 15 (EUN).csv` từ Kaggle và đặt vào đúng thư mục `data/raw/`.
+2. **Chuẩn bị dữ liệu thô:** Tải file `League of Legends Ranked Match Data  Season 15 (EUN).csv` từ [Kaggle](https://www.kaggle.com/datasets/jakubkrasuski/league-of-legends-ranked-match-data-season-15) và đặt vào đúng thư mục `data/raw/`.
 3. **Chạy các notebooks theo đúng thứ tự:**
    1. `notebooks/01_collection_exploration.ipynb` (Mục 3.1 & 3.2 tổng hợp; tham khảo chi tiết tại `01_numeric_exploration.ipynb` và `01_non_numeric_exploration.ipynb`).
    2. `notebooks/02a_analysis_dat_q1_q2.ipynb` (Q1 & Q2), `notebooks/02b_analysis_tai_Q3.ipynb` (Q3), `notebooks/02c_analysis_phat.ipynb` (Q5 & Q6).
